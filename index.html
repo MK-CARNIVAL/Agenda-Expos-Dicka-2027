@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda de expos 2027 · Comercial Dicka</title>
+<meta name="claude:search" content="Agenda web de expos, ferias, cámaras y asociaciones 2027 para el equipo comercial de un operador logístico. Se filtra por zona, prioridad, mes y eventos gratis, con buscador, cuenta regresiva y botones directos para registrarse o apartar stand. Estilo landing de evento con hero oscuro y neblina, tarjetas redondeadas y calendario por mes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--night:#0e1413;--night2:#161e1c;--fog:#9fb0aa;--mist:#c9d3cf;
+--bg:light-dark(#f2f4f3,#111816);--card:light-dark(#ffffff,#1a2321);--ink:light-dark(#121816,#eef2f0);--sub:light-dark(#55605c,#a7b3ae);
+--line:light-dark(#dfe4e2,#2a3532);
+--a:#2f9e6a;--aBg:light-dark(#dcf3e6,#173a2a);--aInk:light-dark(#145c3b,#8fe0b6);
+--b:#d9932b;--bBg:light-dark(#fbedd3,#3d2e14);--bInk:light-dark(#7a4d08,#f3c77e);
+--c:#8a9490;--cBg:light-dark(#e9ecea,#2a3331);--cInk:light-dark(#46504c,#c4ccc9);
+--free:#ffd84d;
+--sh:0 1px 2px rgba(10,20,18,.06),0 10px 30px -12px rgba(10,20,18,.22);
+--sh2:0 2px 4px rgba(10,20,18,.08),0 22px 44px -16px rgba(10,20,18,.35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:500;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.dark{background:var(--night);color:#eef2f0;--ink:#eef2f0;--sub:#a7b3ae;--card:#1a2321;--line:#2a3532}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;background:var(--card);color:var(--ink);box-shadow:var(--sh);border:1px solid var(--line)}
+.dark .pill,.hero .pill{background:rgba(20,28,26,.72);color:#eef2f0;border-color:rgba(255,255,255,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:#fff;color:#121816;box-shadow:0 6px 18px -6px rgba(0,0,0,.45)}
+.b2{background:#1d2725;color:#fff;border-color:rgba(255,255,255,.16);box-shadow:0 6px 18px -8px rgba(0,0,0,.6)}
+.b3{background:transparent;color:var(--ink);border-color:var(--line)}
+.b3:hover{background:light-dark(#eef1f0,#222c2a)}
+.btn svg{width:16px;height:16px;flex:none}
+.head{max-width:760px;margin-bottom:clamp(24px,4vw,44px);display:grid;gap:14px;justify-items:start}
+.head p{color:var(--sub);font-size:17px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:20;padding:12px max(5vw,16px);display:flex;align-items:center;gap:16px;transition:background .25s,box-shadow .25s}
+nav.on{background:rgba(14,20,19,.88);box-shadow:0 8px 24px -16px #000;backdrop-filter:blur(10px)}
+nav img{height:34px;width:auto;display:block}
+nav .links{display:flex;gap:4px;margin-left:auto}
+nav .links a{color:#dfe7e3;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px}
+nav .links a:hover{background:rgba(255,255,255,.08)}
+nav .cta{margin-left:8px}
+#menu{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;border-radius:12px;cursor:pointer}
+#menu svg{width:24px;height:24px}
+@media(max-width:860px){
+ #menu{display:grid;place-items:center}
+ nav .cta{display:none}
+ nav .links{display:none;position:absolute;top:64px;left:12px;right:12px;flex-direction:column;background:#141c1a;border:1px solid #2a3532;border-radius:20px;padding:8px;box-shadow:0 20px 40px -12px #000}
+ nav.open .links{display:flex}
+ nav.open{background:rgba(14,20,19,.95)}
+ nav .links a{padding:14px 16px;font-size:17px}
+}
+
+/* hero */
+.hero{position:relative;color:#eef2f0;background:#0e1413;overflow:hidden;padding-top:clamp(104px,14vw,150px);padding-bottom:0}
+.scene{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1440/900;min-height:min(100%,680px);display:block}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,7vw,80px);max-width:12ch;margin:18px 0 18px}
+.hero h1 span{display:block;color:#c9d3cf;font-size:.5em;letter-spacing:-.01em;margin-top:10px}
+.lead{max-width:56ch;color:#c4cfca;font-size:clamp(16px,1.6vw,18px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:30px;color:#dfe7e3;font-size:15px}
+.facts b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:30px;font-weight:500;color:#fff;line-height:1.1}
+.stage{perspective:1400px;margin-top:clamp(36px,6vw,64px);position:relative;z-index:1}
+.panel{max-width:1000px;margin:0 auto;transform:rotateX(14deg) rotateZ(-3deg) translateY(30px);transform-origin:50% 100%;background:linear-gradient(160deg,#1c2523,#111816);border:1px solid rgba(255,255,255,.12);border-radius:26px 26px 0 0;box-shadow:0 -10px 60px -20px rgba(0,0,0,.8),0 40px 80px rgba(0,0,0,.6);padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,2.4vw,24px)}
+.panel .top{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:#a7b3ae;font-size:14px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#3a4643}
+.nx{background:#0f1514;border:1px solid #26302e;border-radius:18px;padding:clamp(16px,2.4vw,24px);display:grid;gap:10px;align-content:start}
+.nx small{color:#a7b3ae;font-size:14px}
+.nx h3{font-size:clamp(20px,2.4vw,26px);color:#fff}
+.big{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(44px,7vw,76px);line-height:1;color:#fff;font-weight:500;letter-spacing:-.03em}
+.big em{font-style:normal;font-size:.36em;color:#c9d3cf;margin-left:8px;letter-spacing:0}
+.up{display:grid;gap:10px;align-content:start}
+.up a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#151d1b;border:1px solid #26302e;text-decoration:none;color:#eef2f0;transition:background .2s}
+.up a:hover{background:#1c2624}
+.up .d{font-size:13px;color:#a7b3ae;text-align:center;line-height:1.15;width:44px}
+.up .d b{display:block;font-size:19px;color:#fff;font-weight:600}
+.up .t{font-size:15px;font-weight:500;line-height:1.3}
+.up .c{font-size:13px;color:#cfe9db;background:#173a2a;border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media(max-width:720px){.panel{grid-template-columns:minmax(0,1fr);transform:rotateX(8deg) translateY(20px)}}
+
+/* badges */
+.bd{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap}
+.pA{background:var(--aBg);color:var(--aInk)}.pB{background:var(--bBg);color:var(--bInk)}.pC{background:var(--cBg);color:var(--cInk)}
+.fr{background:var(--free);color:#2b2100;box-shadow:0 0 0 2px rgba(255,216,77,.25)}
+.op{background:light-dark(#e2effc,#16304a);color:light-dark(#0f4c86,#9fd0ff)}
+.zn{background:light-dark(#eceaf7,#2a2840);color:light-dark(#3f3a7a,#c9c4ff)}
+.dotp{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dA{background:var(--a)}.dB{background:var(--b)}.dC{background:var(--c)}
+
+/* destacados */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.fc{position:relative;background:var(--night);color:#eef2f0;border-radius:26px;padding:24px;display:grid;gap:14px;align-content:start;box-shadow:var(--sh2);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.fc:hover{transform:translateY(-4px)}
+.fc::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(47,158,106,.35),transparent 70%)}
+.fc .when{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fc .when span{color:#c9d3cf;font-size:15px}
+.fc .cnt{font-family:"Inter Tight",Inter,sans-serif;font-size:44px;line-height:1;font-weight:500;letter-spacing:-.03em}
+.fc .cnt small{font-size:15px;color:#a7b3ae;letter-spacing:0;margin-left:6px}
+.fc h3{color:#fff;font-size:21px}
+.fc p{color:#b9c5c0;font-size:15px}
+.fc .row{display:flex;flex-wrap:wrap;gap:8px}
+.fc .btn{min-height:44px;padding:8px 16px;font-size:14px}
+
+/* filtros */
+.filters{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,2.4vw,22px);box-shadow:var(--sh);display:grid;gap:14px;margin-bottom:22px}
+.frow{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{font-size:14px;color:var(--sub);margin-right:4px;font-weight:500}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:15px;font-weight:500;transition:background .15s,color .15s}
+.chip:hover{background:light-dark(#eef1f0,#222c2a)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.srch{position:relative;flex:1 1 260px}
+.srch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--sub)}
+.srch input{width:100%;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 16px 10px 44px;font-size:16px}
+select{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 36px 8px 16px;font-size:16px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.tg{display:inline-flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;font-weight:500}
+.tg input{appearance:none;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;margin:0;flex:none}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.tg input:checked{background:#e0b400}.tg input:checked::after{transform:translateX(18px)}
+.count{color:var(--sub);font-size:15px}
+.count b{color:var(--ink)}
+
+/* tarjetas */
+.list{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(16px,2.6vw,26px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2.6vw,28px);box-shadow:var(--sh);transition:transform .2s ease,box-shadow .2s ease;animation:rise .4s ease both}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cal{width:clamp(84px,11vw,112px);border-radius:20px;overflow:hidden;text-align:center;background:var(--night);color:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);align-self:start}
+.cal .m{padding:7px 4px;font-size:14px;font-weight:600;background:var(--a)}
+.cal.cB .m{background:var(--b);color:#2a1a00}.cal.cC .m{background:#5d6764}
+.cal .dd{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(26px,3.6vw,36px);line-height:1;padding:12px 4px 4px;font-weight:500;letter-spacing:-.02em}
+.cal .y{font-size:13px;color:#a7b3ae;padding-bottom:10px}
+.body{display:grid;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.card h3{font-size:clamp(20px,2.2vw,24px)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 24px;font-size:15px}
+.meta div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;align-items:start}
+.meta svg{width:18px;height:18px;margin-top:3px;color:var(--sub)}
+.meta small{display:block;color:var(--sub);font-size:13px}
+.why{color:var(--sub);font-size:15px;border-left:3px solid var(--line);padding-left:12px}
+.why b{color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.card .b1{background:#121816;color:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+:root[data-theme=dark] .card .b1{background:#fff;color:#121816}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card .b1{background:#fff;color:#121816}}
+.cd{font-size:14px;font-weight:600;color:var(--aInk)}
+@media(max-width:560px){.card{grid-template-columns:minmax(0,1fr)}.cal{display:grid;grid-template-columns:auto auto auto;width:auto;align-items:center;text-align:left;justify-self:start}.cal .m{padding:10px 12px}.cal .dd{padding:8px 10px;font-size:24px}.cal .y{padding:0 12px 0 0}.btns .btn{flex:1 1 140px}}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:26px;padding:40px 24px;text-align:center;display:grid;gap:12px;justify-items:center;color:var(--sub)}
+
+/* calendario */
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.mo{background:var(--night2);border:1px solid #26302e;border-radius:20px;padding:16px;display:grid;gap:10px;align-content:start;min-height:130px;cursor:pointer;text-align:left;color:#eef2f0;transition:transform .2s,background .2s}
+.mo:hover{transform:translateY(-3px);background:#1d2725}
+.mo.past{opacity:.45}
+.mo .mh{display:flex;justify-content:space-between;align-items:baseline}
+.mo .mh b{font-family:"Inter Tight",Inter,sans-serif;font-size:22px;font-weight:500}
+.mo .mh span{font-size:13px;color:#a7b3ae}
+.mo ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mo li{display:grid;grid-template-columns:8px minmax(0,1fr);gap:8px;align-items:baseline;font-size:14px;line-height:1.35;color:#dfe7e3}
+.mo li .dotp{transform:translateY(-1px)}
+.mo li i{font-style:normal;color:#a7b3ae}
+.mo .none{color:#6f7c77;font-size:14px}
+.tbd{margin-top:14px;color:#a7b3ae;font-size:15px}
+
+/* asociaciones */
+.assoc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;display:grid;gap:12px;align-content:start;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.ac:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.ac dl{margin:0;display:grid;gap:8px;font-size:15px}
+.ac dt{font-size:13px;color:var(--sub);font-weight:500}
+.ac dd{margin:0;overflow-wrap:anywhere}
+.ac .btns{margin-top:auto}
+
+/* observación */
+.obs{background:light-dark(#e7ebe9,#0b100f)}
+.ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.oc{border:2px dashed light-dark(#a9b5b0,#3a4744);border-radius:24px;padding:22px;display:grid;gap:10px;align-content:start;background:light-dark(rgba(255,255,255,.55),rgba(26,35,33,.5))}
+.oc .q{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:light-dark(#6b4d00,#f3c77e);background:light-dark(#fff3cf,#3d2e14);border-radius:999px;padding:4px 10px;justify-self:start}
+.oc p{font-size:15px}
+.oc p b{font-weight:600}
+.oc .sub{color:var(--sub)}
+
+/* leyenda y pie */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:8px}
+.lg{border-radius:20px;padding:18px;display:grid;gap:6px;background:var(--night2);border:1px solid #26302e}
+.lg b{font-size:17px;color:#fff}
+.lg p{color:#a7b3ae;font-size:15px}
+footer{border-top:1px solid #26302e;margin-top:clamp(36px,5vw,56px);padding-top:28px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;color:#a7b3ae;font-size:14px}
+footer img{height:30px;width:auto}
+.fog{animation:drift 40s ease-in-out infinite alternate}
+.fog2{animation:drift 55s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.btn:hover,.card:hover,.fc:hover,.ac:hover,.mo:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Principal">
+  <a href="#inicio" aria-label="Dicka Logistics, inicio"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAABtCAYAAACMX/vSAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjNhZWY3NjU5LWVjNmItNGQ2My1iMGI3LTZjM2Y1MDU1ZjU5OAAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoci16LpDfSCv/JP5Fbv26ugAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6NjQ3NjZmZGEtNjMzYi00ZDRjLWE0M2ItODAxNjczMzk4ZTI3bHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaPBdlVVjgJUvSfUsKBBul9cAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIEP/6TNFBH+2OJfZwRtWI9nmFk6NFmAVStISh2cxEOsQpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2jhmmINbViLUJ25yfGHRckBAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggWTiQ/j0uR2c9ZnFti5ObW7wG5n7OfPN1OJQheKduk7BkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTozYWVmNzY1OS1lYzZiLTRkNjMtYjBiNy02YzNmNTA1NWY1OTgvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo3NDk1Nzg3MC04MTc0LTQzNDQtODJmYS04YTJkMzIwYzUyZTNyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQ//pM0UEf7Y4l9nBG1Yj2eYWTo0WYBVK0hKHZzEQ6xCiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIGLSNMLdewSenQ5IUp4ro1/aWLlYC6R/LbCoyKJZZiIkomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIAgbkVZDlBYqwszyociiI8BfpjmVgmS0bJLwZ0ZfK38EdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="Dicka Logistics" width="112" height="34"></a>
+  <button id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="links" id="links">
+    <a href="#destacados">Destacados</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#calendario">Calendario</a>
+    <a href="#asociaciones">Cámaras y asociaciones</a>
+    <a href="#observacion">En observación</a>
+  </div>
+  <a class="btn b1 cta" href="#agenda">Ver eventos</a>
+</nav>
+
+<header class="hero band" id="inicio">
+  <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2422"/><stop offset=".55" stop-color="#4b5a56"/><stop offset="1" stop-color="#2a3432"/></linearGradient>
+      <linearGradient id="fogg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3cfca" stop-opacity="0"/><stop offset=".5" stop-color="#c3cfca" stop-opacity=".38"/><stop offset="1" stop-color="#c3cfca" stop-opacity="0"/></linearGradient>
+      <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4845"/><stop offset="1" stop-color="#2a3533"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1413" stop-opacity="0"/><stop offset=".7" stop-color="#0e1413" stop-opacity=".85"/><stop offset="1" stop-color="#0e1413"/></linearGradient>
+      <linearGradient id="left" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e1413" stop-opacity=".85"/><stop offset=".6" stop-color="#0e1413" stop-opacity=".2"/><stop offset="1" stop-color="#0e1413" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#sky)"/>
+    <circle cx="1120" cy="300" r="90" fill="#dfe7e3" opacity=".06"/>
+    <path d="M0 470 C180 420 300 440 430 400 C560 360 640 410 780 380 C930 350 1040 300 1180 330 C1300 355 1380 340 1440 330 V900 H0Z" fill="#6b7a76" opacity=".55"/>
+    <rect class="fog2" x="-100" y="330" width="1640" height="180" fill="url(#fogg)"/>
+    <path d="M0 540 C160 500 260 520 380 490 C520 455 620 500 760 470 C900 440 1010 470 1150 445 C1280 425 1380 450 1440 440 V900 H0Z" fill="#46534f"/>
+    <!-- naves industriales con andenes -->
+    <g>
+      <path d="M720 470 h360 v-30 l30-22 30 22 30-22 30 22 30-22 30 22 v30 h40 v120 H720Z" fill="url(#roof)"/>
+      <rect x="720" y="470" width="580" height="8" fill="#56645f"/>
+      <g fill="#1d2624">
+        <rect x="750" y="520" width="34" height="50" rx="2"/><rect x="800" y="520" width="34" height="50" rx="2"/><rect x="850" y="520" width="34" height="50" rx="2"/><rect x="900" y="520" width="34" height="50" rx="2"/><rect x="950" y="520" width="34" height="50" rx="2"/><rect x="1000" y="520" width="34" height="50" rx="2"/><rect x="1050" y="520" width="34" height="50" rx="2"/><rect x="1100" y="520" width="34" height="50" rx="2"/><rect x="1150" y="520" width="34" height="50" rx="2"/><rect x="1200" y="520" width="34" height="50" rx="2"/>
+      </g>
+      <rect x="720" y="570" width="580" height="20" fill="#2a3432"/>
+      <path d="M1300 590 V430 h80 v160Z" fill="#34403d"/>
+      <rect x="1320" y="450" width="40" height="10" fill="#8fd3b0" opacity=".5"/>
+    </g>
+    <!-- tráiler en andén -->
+    <g>
+      <rect x="860" y="548" width="170" height="52" rx="4" fill="#cfd8d4" opacity=".9"/>
+      <rect x="860" y="548" width="170" height="10" fill="#e8eeeb" opacity=".9"/>
+      <path d="M1030 562 h30 l18 18 v20 h-48Z" fill="#9aa8a3"/>
+      <circle cx="890" cy="604" r="9" fill="#141b19"/><circle cx="912" cy="604" r="9" fill="#141b19"/><circle cx="1058" cy="604" r="9" fill="#141b19"/>
+    </g>
+    <rect class="fog" x="-120" y="520" width="1680" height="160" fill="url(#fogg)"/>
+    <path d="M0 640 C200 600 360 630 520 610 C700 590 820 630 1000 615 C1180 600 1300 630 1440 620 V900 H0Z" fill="#26302e"/>
+    <!-- pinos en primer plano -->
+    <g fill="#141b19">
+      <path d="M60 700 l40-170 40 170Z"/><path d="M40 760 l60-200 60 200Z"/><rect x="96" y="740" width="8" height="40"/>
+      <path d="M190 720 l30-130 30 130Z"/><path d="M175 770 l45-160 45 160Z"/>
+      <path d="M1290 720 l34-150 34 150Z"/><path d="M1270 780 l54-180 54 180Z"/>
+      <path d="M1380 740 l30-120 30 120Z"/>
+    </g>
+    <rect x="0" y="560" width="1440" height="340" fill="url(#shade)"/>
+    <rect width="1440" height="900" fill="url(#left)"/>
+  </svg>
+  <div class="wrap">
+    <span class="pill">Agenda 2027 · Equipo Comercial</span>
+    <h1>Agenda de expos 2027<span>Comercial Dicka</span></h1>
+    <p class="lead">Expos, cámaras y asociaciones donde prospectar clientes para almacenaje, maquila y distribución. Da clic y regístrate o aparta tu stand directo en la web oficial.</p>
+    <div class="acts">
+      <a class="btn b1" href="#agenda">Ver la agenda</a>
+      <a class="btn b2" href="#calendario">Ver calendario por mes</a>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+  <div class="stage" aria-label="Lo más próximo">
+    <div class="panel">
+      <div class="top"><span class="dots"><i></i><i></i><i></i></span><span>Lo más próximo · actualizado el 14 dic 2026</span></div>
+      <div class="nx" id="next"></div>
+      <div class="up" id="upnext"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="destacados">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill"><i class="dotp dA"></i> Prioridad A</span>
+      <h2>Los que no nos podemos perder</h2>
+      <p>Eventos donde está el perfil exacto de cliente Dicka. Ir sí o sí.</p>
+    </div>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<section class="band" id="agenda" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Agenda 2027</span>
+      <h2>Todos los eventos</h2>
+      <p>Filtra por zona, prioridad o mes. Los eventos que ya pasaron se ocultan solos.</p>
+    </div>
+    <div class="filters" role="search">
+      <div class="frow">
+        <label class="srch" for="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar</span><input id="q" type="search" placeholder="Buscar evento, sede o giro (p. ej. farma, café)" autocomplete="off"></label>
+        <label class="tg" for="free"><input id="free" type="checkbox"> Solo gratis</label>
+      </div>
+      <div class="frow">
+        <div class="grp" id="fz" role="group" aria-label="Zona"><span>Zona</span></div>
+        <div class="grp" id="fp" role="group" aria-label="Prioridad"><span>Prioridad</span></div>
+        <div class="grp"><span><label for="fm">Mes</label></span><select id="fm"></select></div>
+      </div>
+      <div class="frow"><p class="count" id="count" aria-live="polite"></p><button class="chip" id="reset" type="button">Limpiar filtros</button></div>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section class="band dark" id="calendario">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Calendario</span>
+      <h2>El año de un vistazo</h2>
+      <p>Toca un mes para ver solo sus eventos en la agenda.</p>
+    </div>
+    <div class="months" id="months"></div>
+    <p class="tbd" id="tbd"></p>
+  </div>
+</section>
+
+<section class="band" id="asociaciones">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Cámaras y asociaciones</span>
+      <h2>Dónde afiliarse para hacer networking</h2>
+      <p>Organismos donde están nuestros clientes potenciales, con la liga para afiliarse y a quién contactar.</p>
+    </div>
+    <div class="assoc" id="assoc"></div>
+  </div>
+</section>
+
+<section class="band obs" id="observacion">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">En observación</span>
+      <h2>Fechas por confirmar</h2>
+      <p>Parecen buenos, pero la web oficial todavía no confirma todos los datos. No apartes nada aún: pasan a la agenda cuando se confirmen.</p>
+    </div>
+    <div class="ol" id="obs"></div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:20px">
+      <span class="pill">Cómo leer las prioridades</span>
+    </div>
+    <div class="legend">
+      <div class="lg"><span class="bd pA">Prioridad A</span><b>Ir sí o sí</b><p>Muy alineado con los clientes de Dicka.</p></div>
+      <div class="lg"><span class="bd pB">Prioridad B</span><b>Vale la pena</b><p>Buen perfil de prospectos; ir si hay agenda.</p></div>
+      <div class="lg"><span class="bd pC">Prioridad C</span><b>Opcional</b><p>Da visibilidad o prospección limitada.</p></div>
+      <div class="lg"><span class="bd zn">GDL</span><b>Para el comercial de Guadalajara</b><p>"Aún no publicado": el organizador no ha dado ese dato en su web oficial.</p></div>
+    </div>
+    <footer>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAABtCAYAAACMX/vSAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjNhZWY3NjU5LWVjNmItNGQ2My1iMGI3LTZjM2Y1MDU1ZjU5OAAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoci16LpDfSCv/JP5Fbv26ugAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6NjQ3NjZmZGEtNjMzYi00ZDRjLWE0M2ItODAxNjczMzk4ZTI3bHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaPBdlVVjgJUvSfUsKBBul9cAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIEP/6TNFBH+2OJfZwRtWI9nmFk6NFmAVStISh2cxEOsQpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2jhmmINbViLUJ25yfGHRckBAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggWTiQ/j0uR2c9ZnFti5ObW7wG5n7OfPN1OJQheKduk7BkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTozYWVmNzY1OS1lYzZiLTRkNjMtYjBiNy02YzNmNTA1NWY1OTgvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo3NDk1Nzg3MC04MTc0LTQzNDQtODJmYS04YTJkMzIwYzUyZTNyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQ//pM0UEf7Y4l9nBG1Yj2eYWTo0WYBVK0hKHZzEQ6xCiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIGLSNMLdewSenQ5IUp4ro1/aWLlYC6R/LbCoyKJZZiIkomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIAgbkVZDlBYqwszyociiI8BfpjmVgmS0bJLwZ0ZfK38EdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="Dicka Logistics" width="99" height="30">
+      <p>Datos verificados en la web oficial de cada evento · actualizado el 14 de diciembre de 2026</p>
+    </footer>
+  </div>
+</section>
+
+<script id="data" type="application/json">{"ev": [{"mes": "Enero", "fecha": "16–17 ene 2027", "ev": "Expo ANIPRON 2027 (sector naturista)", "p": "B", "sede": "CIEC WTC, CDMX", "alc": "Local", "costo": "Aún no publicado", "estado": "Registro de visitantes abierto", "why": "Fabricantes, laboratorios, marcas y mayoristas de productos naturistas y suplementos: marcas medianas que suelen tercerizar almacén y distribución.", "reg": ["Registrarme", "https://anipron.ownersys.com/"], "stand": ["Info para exponer", "https://www.anipron.com.mx/registro"], "web": ["anipron.com.mx", "https://www.anipron.com.mx/"], "s": "2027-01-16", "f": "2027-01-17", "free": null, "open": "Registro abierto"}, {"mes": "Enero", "fecha": "27–29 ene 2027", "ev": "Expo Proveedores del Transporte y Logística Puebla", "p": "C", "sede": "Centro Expositor Puebla, Pue.", "alc": "Cercana", "costo": "Entrada gratuita", "estado": "Registro abierto", "why": "Tenemos cross dock en Puebla. Está enfocada en proveedores para transportistas, no en dueños de carga.", "reg": ["Registrarme gratis", "https://etyl.mx/registro"], "stand": ["Info para exponer", "https://etyl.mx/razones-para-exponer"], "web": ["etyl.mx", "https://etyl.mx/"], "s": "2027-01-27", "f": "2027-01-29", "free": "GRATIS", "open": "Registro abierto"}, {"mes": "Febrero", "fecha": "17–20 feb 2027", "ev": "Expo Mueble Internacional Invierno 2027", "p": "C", "sede": "Expo Guadalajara, Jal.", "alc": "GDL", "costo": "Registro y acceso sin costo (profesionales del mueble, 16+)", "estado": "Registro de visitantes abierto", "why": "Para el comercial de Guadalajara: fabricantes de muebles y decoración que venden a retail y necesitan almacén y distribución; encaja con el CEDIS Guadalajara.", "reg": ["Registrarme gratis", "https://exmi.app.easyevent.com.mx/"], "stand": null, "web": ["expomuebleinternacional.com.mx", "https://expomuebleinternacional.com.mx/"], "s": "2027-02-17", "f": "2027-02-20", "free": "GRATIS", "open": "Registro abierto"}, {"mes": "Marzo", "fecha": "3–5 mar 2027", "ev": "Expo Café & Gourmet Guadalajara", "p": "B", "sede": "Guadalajara, Jal. (la web no indica el recinto)", "alc": "GDL", "costo": "Aún no publicado (la web vende entradas; profesionales con pre-registro)", "estado": "Pre-registro abierto", "why": "Para el comercial de Guadalajara: marcas de café, bebidas y alimentos gourmet, con programa de vinculación con compradores. Encaja con el CEDIS Guadalajara (alimentos).", "reg": ["Pre-registrarme", "https://cafeygourmet.registrotradex.com/2027/index"], "stand": null, "web": ["cafeygourmet.com", "https://www.cafeygourmet.com/"], "s": "2027-03-03", "f": "2027-03-05", "free": null, "open": "Registro abierto"}, {"mes": "Marzo", "fecha": "4–6 mar 2027", "ev": "FIF – Feria Internacional de Franquicias", "p": "C", "sede": "World Trade Center, CDMX", "alc": "Local", "costo": "Aún no publicado", "estado": "Registro abierto", "why": "Marcas de franquicias que abastecen a muchas sucursales: prospectos de distribución y última milla.", "reg": ["Registrarme", "https://wkeventos.pro/globalexpo/fif.asp"], "stand": null, "web": ["fif.com.mx", "https://www.fif.com.mx/"], "s": "2027-03-04", "f": "2027-03-06", "free": null, "open": "Registro abierto"}, {"mes": "Abril", "fecha": "7–8 abr 2027", "ev": "The Logistics World Summit & Expo", "p": "A", "sede": "Centro Banamex, CDMX", "alc": "Local", "costo": "Expo y conferencias sin costo. Summit (Pase Dorado) con costo, precio aún no publicado", "estado": "Registro abierto", "why": "La expo de logística más grande del país (+700 expositores). Ideal para prospectar gerentes de supply chain y valorar un stand.", "reg": ["Registrarme gratis", "https://registro.thelogisticsworld.com/"], "stand": ["Solicitar stand", "https://expo.thelogisticsworld.com/hablemos/"], "web": ["expo.thelogisticsworld.com", "https://expo.thelogisticsworld.com/"], "s": "2027-04-07", "f": "2027-04-08", "free": "Expo gratis", "open": "Registro abierto"}, {"mes": "Abril", "fecha": "27–29 abr 2027", "ev": "Expo ANTAD 2027", "p": "A", "sede": "Expo Guadalajara, Jal.", "alc": "GDL / Nacional", "costo": "Aún no publicado por ANTAD", "estado": "Formularios de visitante aún no habilitados", "why": "Ahí exhiben los fabricantes de alimentos, bebidas, cuidado personal y mercancías que venden al autoservicio: el perfil exacto de cliente Dicka. Tenemos CEDIS en Guadalajara.", "reg": ["Página de registro", "https://expoantad.com.mx/registro"], "stand": ["Espacios de exhibición", "https://expoantad.com.mx/exhibir/espacios-de-exhibicion"], "web": ["expoantad.com.mx", "https://expoantad.com.mx/"], "s": "2027-04-27", "f": "2027-04-29", "free": null, "open": null}, {"mes": "Mayo", "fecha": "6 may 2027", "ev": "FWD 2027 (AMVO, e-commerce)", "p": "B", "sede": "La Maravilla Studios, CDMX", "alc": "Local", "costo": "Boleto proveedor: $9,280 MXN ($4,640 con 50% de descuento). Gratis para afiliados AMVO", "estado": "Venta de boletos “próximamente”; afiliados ya pueden reclamar acceso", "why": "Encuentro anual de e-commerce (+1,800 asistentes en 2026) con zona de stands que incluye logística. Prospectos para almacenaje e-commerce y última milla.", "reg": ["Boletos", "https://fwd.amvo.org.mx/"], "stand": ["Ser patrocinador", "https://amvo.org.mx/fwd2027-se-sponsor"], "web": ["fwd.amvo.org.mx", "https://fwd.amvo.org.mx/"], "s": "2027-05-06", "f": "2027-05-06", "free": "Gratis con afiliación AMVO", "open": null}, {"mes": "Junio", "fecha": "8–10 jun 2027", "ev": "EXPO PACK Guadalajara 2027", "p": "B", "sede": "Expo Guadalajara, Jal.", "alc": "GDL / Nacional", "costo": "Visitante: aún no publicado", "estado": "Reserva de stands abierta; registro de visitantes aún no visible", "why": "Marcas que buscan empaque y kits: prospectos para maquila (kits, etiquetado, reempaque).", "reg": null, "stand": ["Reservar stand", "https://www.expopackguadalajara.com.mx/exhibiting/reserve-booth"], "web": ["expopackguadalajara.com.mx", "https://www.expopackguadalajara.com.mx/"], "s": "2027-06-08", "f": "2027-06-10", "free": null, "open": "Stand abierto"}, {"mes": "Septiembre", "fecha": "9–11 sep 2027", "ev": "Expo Nacional Ferretera (Guadalajara)", "p": "B", "sede": "Expo Guadalajara, Jal.", "alc": "GDL", "costo": "Registro gratis", "estado": "Registro de interés abierto", "why": "Para el comercial de Guadalajara: de las ferias más grandes del país; fabricantes de herramientas, pinturas y material eléctrico que necesitan almacén y distribución nacional.", "reg": ["Registrarme gratis", "https://www.expoferretera.com.mx/es-mx/visitantes/registrate-gratis.html"], "stand": ["Reservar stand", "https://www.expoferretera.com.mx/es-mx/expositores/quiero-ser-expositor.html"], "web": ["expoferretera.com.mx", "https://www.expoferretera.com.mx/"], "s": "2027-09-09", "f": "2027-09-11", "free": "GRATIS", "open": "Registro abierto"}, {"mes": "Septiembre", "fecha": "29–30 sep 2027", "ev": "The Food Tech Summit & Expo", "p": "A", "sede": "Centro Banamex, CDMX", "alc": "Local", "costo": "Conferencias gratuitas; costo de la expo aún no publicado", "estado": "Registro de visitantes aún no publicado", "why": "Fabricantes de alimentos y bebidas: pitch de almacén seco y frío con FSSC 22000, HACCP y NOM-251.", "reg": null, "stand": ["Solicitar stand", "https://expo.thefoodtech.com/hablemos/"], "web": ["expo.thefoodtech.com", "https://expo.thefoodtech.com/"], "s": "2027-09-29", "f": "2027-09-30", "free": "Conferencias gratis", "open": null}, {"mes": "Octubre", "fecha": "20–21 oct 2027", "ev": "Expo FAC Farmacias y Cuidado Personal", "p": "A", "sede": "Centro Banamex, CDMX", "alc": "Local", "costo": "Aún no publicado", "estado": "Pre-registro abierto. También ofrece citas de negocio (Club Élite)", "why": "Laboratorios, farmacias y marcas de cuidado personal. Encaja con Agave I, Tepotzotlán y Toluca (farma, NOM-059).", "reg": ["Pre-registrarme", "https://www.expofac.mx/es-mx/visita/formulario-visitantes.html"], "stand": ["Solicitar stand", "https://www.expofac.mx/es-mx/exhibe/fomulario-expositor.html"], "web": ["expofac.mx", "https://www.expofac.mx/"], "s": "2027-10-20", "f": "2027-10-21", "free": null, "open": "Registro abierto"}, {"mes": "Noviembre", "fecha": "10–12 nov 2027", "ev": "Expo Transporte ANPACT 2027", "p": "C", "sede": "Guadalajara, Jal.", "alc": "GDL / Nacional", "costo": "Aún no publicado", "estado": "Registro aún no publicado", "why": "Muy grande, pero es de vehículos pesados y flotas: visibilidad, poca prospección de clientes 3PL.", "reg": null, "stand": null, "web": ["expotransporte.com", "https://expotransporte.com/"], "s": "2027-11-10", "f": "2027-11-12", "free": null, "open": null}, {"mes": "Por anunciar", "fecha": "2027 (fecha por anunciar)", "ev": "33° Congreso de Comercio Exterior Mexicano (COMCE)", "p": "C", "sede": "Jalisco", "alc": "GDL / Nacional", "costo": "Aún no publicado", "estado": "Solo está anunciada la sede", "why": "Importadores y exportadores: pitch de depósito fiscal (Tepotzotlán, Escobedo) e IMMEX.", "reg": null, "stand": null, "web": ["Anuncio oficial", "https://comce.org.mx/el-33-congreso-de-comercio-exterior-mexicano-llega-a-jalisco-en-2027/"], "s": null, "f": null, "free": null, "open": null}], "asc": [{"p": "A", "n": "ConMéxico (Consejo Mexicano de la Industria de Productos de Consumo)", "who": "Líderes de alimentos, bebidas, cuidado personal, hogar, mascotas y juguetes", "how": "Llenar el formulario eligiendo “Información asociado estratégico”. Tel. 55 2629 6130 · buzon@conmexico.com.mx", "costo": "No publicado (preguntar)", "why": "Concentra a los clientes ideales de Dicka. La figura de “asociado estratégico” parece pensada para proveedores.", "l1": ["Formulario para asociarse", "https://www.conmexico.com.mx/ser-asociado/"], "l2": ["conmexico.com.mx", "https://www.conmexico.com.mx/"]}, {"p": "A", "n": "CANACINTRA", "who": "Industria de la transformación; tiene delegación en el Estado de México", "how": "Descargar el formato de afiliación y llevarlo a sus oficinas. afiliacion@canacintra.org.mx · (55) 9621 0600 ext. 3056 y 3058", "costo": "No publicado (preguntar)", "why": "Cámara industrial con encuentros de negocios entre compradores y proveedores (CANACINTRA Edomex hizo uno en Toluca el 26 nov 2026).", "l1": ["Afiliación", "https://canacintra.org.mx/afiliacion/"], "l2": ["Calendario de eventos", "https://canacintra.org.mx/calendario-de-eventos/"]}, {"p": "B", "n": "AMVO (Asociación Mexicana de Venta Online)", "who": "Marcas, retailers y proveedores de e-commerce", "how": "Solicitar afiliación en su web", "costo": "Cuota no publicada; los afiliados entran gratis a FWD 2027", "why": "Prospectos para almacenaje y surtido e-commerce y última milla.", "l1": ["Afiliarse", "https://amvo.org.mx/afiliate"], "l2": ["Eventos", "https://amvo.org.mx/eventos"]}, {"p": "B", "n": "AmCham México – Comité de Comercio Exterior y Logística (CDMX)", "who": "Empresas estadounidenses y multinacionales en México", "how": "Membresía y participación en comités", "costo": "No publicado (preguntar)", "why": "Multinacionales que tercerizan logística; la base CTPAT/OEA de Dicka es buen argumento. El comité tiene un grupo de “Logística del futuro”.", "l1": ["Comités CDMX", "https://amcham.org.mx/comites-cdmx/"], "l2": ["Eventos", "https://amcham.org.mx/eventos_amcham/"]}, {"p": "B", "n": "COMCE (Consejo Empresarial Mexicano de Comercio Exterior)", "who": "Exportadores e importadores, por comités sectoriales", "how": "Afiliación como socio; publica calendario mensual de eventos", "costo": "No publicado (preguntar)", "why": "Prospectos de depósito fiscal e IMMEX.", "l1": ["Información para socios", "https://comce.org.mx/informacion-para-socios/"], "l2": ["Eventos", "https://comce.org.mx/eventos/"]}, {"p": "C", "n": "ANTAD", "who": "Cadenas de autoservicio y departamentales (los asociados son las cadenas)", "how": "Dicka no entraría como asociado; participa vía Expo ANTAD", "costo": "No aplica", "why": "Sus proveedores son nuestros prospectos; la puerta de entrada es la expo.", "l1": ["Calendario de eventos", "https://antad.net/calendario-de-eventos/"], "l2": ["antad.net", "https://antad.net/"]}, {"p": "C", "n": "ANIERM (Asociación Nacional de Importadores y Exportadores)", "who": "Importadores y exportadores", "how": "Contactar desde su web", "costo": "No publicado (preguntar)", "why": "Prospectos de depósito fiscal e IMMEX.", "l1": ["anierm.org.mx", "https://anierm.org.mx/"], "l2": null}, {"p": "C", "n": "CANIFARMA", "who": "Laboratorios farmacéuticos", "how": "Seguir sus eventos", "costo": "No publicado", "why": "Sus eventos actuales son de política de salud, poco útiles para prospectar; sirve para seguir al sector farma.", "l1": ["Eventos", "https://www.canifarma.org.mx/eventos"], "l2": ["canifarma.org.mx", "https://www.canifarma.org.mx/"]}, {"p": "C", "n": "CSCMP – Mexico City Roundtable", "who": "Directores y gerentes de supply chain", "how": "Membresía CSCMP", "costo": "Membresía anual con costo", "why": "Networking con quien decide tercerizar la logística. Calendario 2027 aún no confirmado.", "l1": ["cscmp.org", "https://cscmp.org/"], "l2": null}, {"p": "C", "n": "BNI México (grupos de networking por referencias)", "who": "Empresarios y comerciales de todos los giros; hay grupos en CDMX, Edomex y Guadalajara", "how": "Ubicar un grupo con el buscador oficial y contactar a su presidente antes de ir. Los visitantes pueden asistir a las juntas solo dos veces antes de decidir si se afilian", "costo": "Costo de membresía no publicado (preguntar al grupo)", "why": "Juntas semanales con empresarios que se pasan referencias: sirve para conocer dueños de PyMEs que podrían tercerizar logística. Solo se admite un miembro por giro en cada grupo.", "l1": ["Buscar un grupo", "https://bnimexico.com/es-MX/findachapter"], "l2": ["bnimexico.com", "https://bnimexico.com/"]}], "obs": [{"n": "Electronics & Home Mexico 2027 (antes Latin American Electronics)", "ok": "Edición 2027 en Centro Banamex, CDMX. Acceso sin costo para profesionales, con acreditación. Ya venden stands.", "falta": "Fecha: la web oficial no la muestra en texto (un directorio dice 15–17 jun 2027).", "why": "Marcas de electrónica y electrodomésticos, giros donde Dicka ya tiene clientes.", "p": "A", "web": ["electronicshome.mx", "https://electronicshome.mx/"]}, {"n": "Expo Tendero CDMX 2027", "ok": "En el World Trade Center CDMX; reúne a fabricantes y mayoristas con tiendas de abarrotes (+6,000 visitantes, +200 marcas).", "falta": "Año: la web oficial ya dice “28 y 29 de abril en World Trade Center” pero no indica el año, y su formulario de registro aún muestra la edición anterior cerrada. Contacto: info@expotendero.com.mx · 55 5032 5183.", "why": "Fabricantes y mayoristas de consumo que surten al canal tradicional.", "p": "B", "web": ["expotendero.mx", "https://www.expotendero.mx/"]}, {"n": "BePharma marzo 2027", "ok": "Reuniones B2B farmacéuticas en CDMX, sede Hotel Marquis Reforma; citas virtuales del 16 al 18 de marzo de 2027.", "falta": "Fecha de las reuniones presenciales y costo. Contacto: contacto@bepharma.org · 55 5135 7034.", "why": "Citas pre-agendadas con farmacéuticas que buscan acuerdos de distribución.", "p": "B", "web": ["bepharma.org", "https://bepharma.org/"]}, {"n": "Confitexpo 2027 (Guadalajara)", "ok": "No se encontró web oficial.", "falta": "Fecha y sede: un directorio dice 3–5 ago 2027 en Expo Guadalajara.", "why": "Fabricantes de dulces y botanas; interesa al comercial de Guadalajara.", "p": "B", "web": null}]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESL = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const parse = s => { if (!s) return null; const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const days = d => Math.round((d - today) / 864e5);
+const ext = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+const ico = {
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  tk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>',
+  ck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>'
+};
+const lnk = (l, cls) => l ? `<a class="btn ${cls}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}${ext}</a>` : '';
+
+const ev = D.ev.map((e, i) => {
+  const s = parse(e.s), f = parse(e.f);
+  const zones = e.alc === 'Local' ? ['cdmx'] : e.alc === 'Cercana' ? ['cerca'] : e.alc === 'GDL' ? ['gdl'] : e.alc.includes('GDL') ? ['gdl','nac'] : [];
+  return {...e, i, s, f, zones, mi: s ? s.getMonth() : -1, past: f ? f < today : false};
+});
+const live = ev.filter(e => !e.past);
+const dated = live.filter(e => e.s).sort((a, b) => a.s - b.s);
+
+function count(e) {
+  if (!e.s) return {n: '', t: 'Fecha por anunciar'};
+  const a = days(e.s), b = days(e.f);
+  if (a > 1) return {n: a, t: `Faltan ${a} días`};
+  if (a === 1) return {n: 1, t: 'Es mañana'};
+  if (a <= 0 && b >= 0) return {n: 0, t: a === 0 ? 'Es hoy' : 'En curso'};
+  return {n: '', t: 'Ya pasó'};
+}
+const dayTxt = e => { if (!e.s) return 'Por anunciar'; const a = e.s.getDate(), b = e.f.getDate(); return a === b ? String(a) : `${a}–${b}`; };
+const zoneBadge = e => e.alc.includes('GDL') ? `<span class="bd zn">GDL</span>` + (e.alc.includes('Nacional') ? `<span class="bd zn">Nacional</span>` : '') : e.alc === 'Cercana' ? `<span class="bd zn">Puebla, cerca de CDMX</span>` : `<span class="bd zn">CDMX y Edomex</span>`;
+const badges = e => `<span class="bd p${e.p}">Prioridad ${e.p}</span>` + (e.free ? `<span class="bd fr">${esc(e.free)}</span>` : '') + (e.open ? `<span class="bd op">${ico.ck.replace('<svg', '<svg width="14" height="14"')} ${esc(e.open)}</span>` : '') + zoneBadge(e);
+
+/* hero */
+$('#facts').innerHTML = `<div><b>${live.length}</b>eventos en la agenda</div><div><b>${live.filter(e => e.p === 'A').length}</b>de prioridad A</div><div><b>${D.asc.length}</b>cámaras y asociaciones</div>`;
+const n0 = dated[0];
+if (n0) {
+  const c = count(n0);
+  $('#next').innerHTML = `<small>Próximo evento · ${esc(n0.fecha)}</small><h3>${esc(n0.ev)}</h3><div class="big">${c.n >= 2 ? `${c.n}<em>días</em>` : `<em style="margin:0;font-size:.5em">${esc(c.t)}</em>`}</div><small>${esc(n0.sede)}</small><div class="btns">${lnk(n0.reg, 'b1')}</div>`;
+}
+$('#upnext').innerHTML = dated.slice(1, 4).map(e => `<a href="#ev${e.i}"><span class="d"><b>${dayTxt(e)}</b>${MES[e.mi]}</span><span class="t">${esc(e.ev)}</span><span class="c">${esc(count(e).t)}</span></a>`).join('');
+
+/* destacados */
+$('#feat').innerHTML = live.filter(e => e.p === 'A').map(e => {
+  const c = count(e);
+  return `<article class="fc"><div class="when"><span>${esc(e.fecha)}</span><span class="bd pA">A</span></div>
+  <div class="cnt">${c.n === '' || c.n < 2 ? esc(c.t) : `${c.n}<small>días</small>`}</div>
+  <h3>${esc(e.ev)}</h3><p>${esc(e.sede)}</p>
+  <div class="row">${e.free ? `<span class="bd fr">${esc(e.free)}</span>` : ''}${e.open ? `<span class="bd op">${esc(e.open)}</span>` : ''}${e.alc.includes('GDL') ? '<span class="bd zn">GDL</span>' : ''}</div>
+  <div class="row">${lnk(e.reg, 'b1')}${lnk(e.stand, 'b2')}${!e.reg && !e.stand ? lnk(['Web oficial', e.web[1]], 'b1') : ''}</div></article>`;
+}).join('');
+
+/* filtros */
+const st = {z: 'all', p: 'all', m: 'all', free: false, q: ''};
+const Z = [['all','Todas'],['cdmx','CDMX y Edomex'],['gdl','Guadalajara'],['nac','Nacional'],['cerca','Puebla']];
+const P = [['all','Todas'],['A','A'],['B','B'],['C','C']];
+const chips = (id, arr, key) => { $(id).insertAdjacentHTML('beforeend', arr.map(([v, t]) => `<button type="button" class="chip" data-k="${key}" data-v="${v}" aria-pressed="${st[key] === v}">${t}</button>`).join('')); };
+chips('#fz', Z, 'z'); chips('#fp', P, 'p');
+const months = [...new Set(live.map(e => e.mi))].sort((a, b) => (a < 0) - (b < 0) || a - b);
+$('#fm').innerHTML = '<option value="all">Todos</option>' + months.map(m => `<option value="${m}">${m < 0 ? 'Por anunciar' : MESL[m]}</option>`).join('');
+
+function card(e) {
+  const c = count(e);
+  return `<article class="card" id="ev${e.i}">
+  <div class="cal c${e.p}"><div class="m">${e.s ? MESL[e.mi] : 'Por anunciar'}</div><div class="dd">${e.s ? dayTxt(e) : '—'}</div><div class="y">2027</div></div>
+  <div class="body">
+    <div class="tags">${badges(e)}</div>
+    <h3>${esc(e.ev)}</h3>
+    ${e.s ? `<span class="cd">${esc(c.t)}</span>` : ''}
+    <div class="meta">
+      <div>${ico.pin}<span><small>Sede</small>${esc(e.sede)}</span></div>
+      <div>${ico.tk}<span><small>Costo de entrada</small>${esc(e.costo)}</span></div>
+      <div>${ico.ck}<span><small>Registro</small>${esc(e.estado)}</span></div>
+    </div>
+    <p class="why"><b>Por qué ir:</b> ${esc(e.why)}</p>
+    <div class="btns">${lnk(e.reg, 'b1')}${lnk(e.stand, 'b3')}${lnk(e.web ? ['Web oficial', e.web[1]] : null, 'b3')}</div>
+  </div></article>`;
+}
+function render() {
+  const q = st.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const r = live.filter(e => (st.z === 'all' || e.zones.includes(st.z)) && (st.p === 'all' || e.p === st.p) && (st.m === 'all' || e.mi === +st.m) && (!st.free || e.free) &&
+    (!q || [e.ev, e.sede, e.why, e.costo, e.alc, e.fecha].join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q)))
+    .sort((a, b) => (a.s ? a.s : 9e15) - (b.s ? b.s : 9e15));
+  $('#list').innerHTML = r.length ? r.map(card).join('') : `<div class="empty"><h3>Ningún evento con esos filtros</h3><p>Prueba con otra zona o mes, o quita “Solo gratis”.</p><button class="btn b3" type="button" id="reset2">Limpiar filtros</button></div>`;
+  $('#count').innerHTML = `Mostrando <b>${r.length}</b> de ${live.length} eventos`;
+  document.querySelectorAll('.chip[data-k]').forEach(b => b.setAttribute('aria-pressed', st[b.dataset.k] === b.dataset.v));
+  $('#fm').value = st.m; $('#free').checked = st.free; if ($('#q').value !== st.q) $('#q').value = st.q;
+  try { localStorage.setItem('dicka-expos-f', JSON.stringify(st)); } catch (_) {}
+}
+try { const s = JSON.parse(localStorage.getItem('dicka-expos-f') || 'null'); if (s) { Object.assign(st, s); if (st.m !== 'all' && !months.includes(+st.m)) st.m = 'all'; } } catch (_) {}
+const reset = () => { Object.assign(st, {z: 'all', p: 'all', m: 'all', free: false, q: ''}); render(); };
+document.addEventListener('click', ev2 => {
+  const b = ev2.target.closest('.chip[data-k]'); if (b) { st[b.dataset.k] = b.dataset.v; render(); }
+  if (ev2.target.closest('#reset,#reset2')) reset();
+  const mo = ev2.target.closest('.mo[data-m]'); if (mo) { Object.assign(st, {m: mo.dataset.m, z: 'all', p: 'all', free: false, q: ''}); render(); $('#agenda').scrollIntoView(); }
+  if (ev2.target.closest('#links a')) { $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false'); }
+});
+$('#fm').addEventListener('change', e => { st.m = e.target.value; render(); });
+$('#free').addEventListener('change', e => { st.free = e.target.checked; render(); });
+$('#q').addEventListener('input', e => { st.q = e.target.value; render(); });
+$('#menu').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); });
+render();
+
+/* calendario */
+$('#months').innerHTML = MESL.map((name, m) => {
+  const es = ev.filter(e => e.mi === m);
+  const past = new Date(2027, m + 1, 0) < today;
+  const up = es.filter(e => !e.past);
+  return `<button type="button" class="mo${past ? ' past' : ''}" ${up.length ? `data-m="${m}"` : 'disabled'} aria-label="${name}: ${up.length} eventos"><span class="mh"><b>${name}</b><span>${up.length ? up.length + (up.length === 1 ? ' evento' : ' eventos') : ''}</span></span>
+  ${es.length ? `<ul>${es.map(e => `<li><i class="dotp d${e.p}"></i><span>${esc(e.ev)} <i>· ${dayTxt(e)}</i></span></li>`).join('')}</ul>` : '<span class="none">Sin eventos confirmados</span>'}</button>`;
+}).join('');
+const tb = live.filter(e => !e.s);
+$('#tbd').textContent = tb.length ? 'Sin fecha aún: ' + tb.map(e => `${e.ev} (${e.sede})`).join(', ') + '.' : '';
+
+/* asociaciones */
+D.asc.sort((a, b) => a.p.localeCompare(b.p));
+$('#assoc').innerHTML = D.asc.map(a => `<article class="ac"><div class="tags"><span class="bd p${a.p}">Prioridad ${a.p}</span></div><h3>${esc(a.n)}</h3>
+<dl><div><dt>Quiénes están ahí</dt><dd>${esc(a.who)}</dd></div><div><dt>Cómo afiliarse</dt><dd>${esc(a.how)}</dd></div><div><dt>Costo</dt><dd>${esc(a.costo)}</dd></div><div><dt>Por qué nos sirve</dt><dd>${esc(a.why)}</dd></div></dl>
+<div class="btns">${lnk(a.l1, 'b1')}${lnk(a.l2, 'b3')}</div></article>`).join('');
+
+/* observación */
+$('#obs').innerHTML = D.obs.map(o => `<article class="oc"><div class="tags"><span class="q">Fecha por confirmar</span><span class="bd p${o.p}">Prioridad ${o.p} si se confirma</span></div><h3>${esc(o.n)}</h3>
+<p><b>Confirmado:</b> ${esc(o.ok)}</p><p class="sub"><b>Falta confirmar:</b> ${esc(o.falta)}</p><p class="sub"><b>Por qué nos interesa:</b> ${esc(o.why)}</p>
+${o.web ? `<div class="btns">${lnk(['Web oficial', o.web[1]], 'b3')}</div>` : '<p class="sub">Sin web oficial encontrada.</p>'}</article>`).join('');
+
+/* nav al hacer scroll */
+const nav = $('#nav');
+const onS = () => nav.classList.toggle('on', scrollY > 40);
+addEventListener('scroll', onS, {passive: true}); onS();
+}
+</script>
+</body>
+</html>
